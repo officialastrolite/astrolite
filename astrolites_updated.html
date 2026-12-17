@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTROLITES — Astronomy Society</title>
+<meta name="description" content="Astrolites is a student-led astronomy and space science community.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#202d3d;background:#fff;line-height:1.7}
+:root{--navy:#172b45;--blue:#426b91;--light:#f3f5f6;--muted:#697786}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8ebee;background:#fff;position:sticky;top:0;z-index:10;padding:15px 5%}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px;color:var(--navy)}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:25px;font-size:13px;color:#465568}
+.navlinks a:hover{color:var(--blue)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;padding:85px 0 95px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:bold;text-transform:uppercase}
+.hero h1{font-size:clamp(43px,6vw,70px);line-height:1.08;letter-spacing:-2px;color:var(--navy);margin:22px 0}
+.hero p{font-size:16px;color:var(--muted);max-width:480px}
+.hero-img{width:100%;height:410px;object-fit:cover;border-radius:3px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:12px 22px;display:inline-block;font-size:13px;font-weight:bold;border:1px solid var(--navy)}
+.btn-dark{background:var(--navy);color:white}.btn-outline{color:var(--navy)}.btn:hover{opacity:.8}
+section{padding:80px 0}.grey{background:var(--light)}
+.section-heading{margin-bottom:35px}
+.section-heading small{color:var(--blue);font-weight:bold;letter-spacing:2px}
+.section-heading h2{color:var(--navy);font-size:34px;letter-spacing:-1px;margin-top:8px}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:8px}
+.about{max-width:760px;font-size:16px;color:#586777;line-height:2}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.activity{border-top:2px solid #b7c9d9;padding-top:20px}
+.activity h3{font-size:19px;color:var(--navy);margin-bottom:10px}
+.activity p{font-size:14px;color:var(--muted)}
+.event{display:grid;grid-template-columns:150px 1fr;padding:23px 0;border-bottom:1px solid #dce1e5}
+.event-time{font-size:13px;color:var(--blue);font-weight:bold}
+.event h3{font-size:18px;color:var(--navy)}.event p{font-size:13px;color:var(--muted)}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 30px}
+.person{padding:22px 0;border-bottom:1px solid #e1e6ea}
+.person h3{font-size:15px;color:var(--navy)}.person p{font-size:12px;color:var(--muted)}
+.schedule{background:var(--navy);color:white;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.schedule h2{font-size:25px}.schedule p{color:#d1dce8;font-size:14px}
+.schedule-time{font-size:25px;font-weight:bold;white-space:nowrap}
+.form-wrap{max-width:680px}form{margin-top:30px}.field{margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d6dce2;background:white;font-size:14px;font-family:inherit;outline:none;border-radius:0}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.submit{border:0;background:var(--navy);color:white;padding:15px 25px;cursor:pointer;font-weight:bold;width:100%;font-size:14px}
+.submit:disabled{opacity:.65;cursor:wait}
+.note{font-size:11px;color:var(--muted);margin:15px 0;line-height:1.7}
+.form-message{font-size:14px;margin-top:18px;display:none;line-height:1.8}
+.success-panel{margin-top:15px;padding:18px;background:var(--light);border-left:3px solid var(--blue);display:none}
+.success-panel p{margin-bottom:12px}
+.instagram-link{display:inline-block;background:var(--navy);color:white;padding:11px 17px;font-size:13px;font-weight:bold}
+footer{background:#172b45;color:#d3dce5;padding:45px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer h2{color:white;font-size:22px;letter-spacing:2px}
+footer p,footer a{font-size:13px;color:#c1cedb}footer a:hover{color:white}
+.copyright{border-top:1px solid #40516a;margin-top:35px;padding-top:20px;font-size:11px;color:#aebdcd}
+@media(max-width:750px){
+nav{align-items:flex-start;flex-direction:column;gap:12px}.navlinks{gap:15px;flex-wrap:wrap}.navlinks a{font-size:12px}
+.hero{grid-template-columns:1fr;padding:55px 0}.hero-img{height:280px}
+.activity-grid{grid-template-columns:1fr;gap:28px}.team-grid{grid-template-columns:repeat(2,1fr);gap:0 20px}
+.schedule{flex-direction:column;align-items:flex-start;padding:28px}.event{grid-template-columns:100px 1fr}
+section{padding:60px 0}.section-heading h2{font-size:29px}
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="#home" class="logo">ASTRO<span>LITES</span></a>
+<div class="navlinks">
+<a href="#home">Home</a><a href="#about">About</a><a href="#activities">Activities</a>
+<a href="#events">Events</a><a href="#team">Our Team</a><a href="#join">Join Us</a>
+</div>
+</nav>
+<main>
+<div class="container" id="home">
+<header class="hero">
+<div>
+<div class="eyebrow">Student Astronomy & Space Science Society</div>
+<h1>Curiosity has no boundaries.</h1>
+<p>Astrolites brings together curious minds interested in astronomy, astrophysics and space exploration. We learn, discuss and explore the universe together.</p>
+<div class="actions"><a class="btn btn-dark" href="#join">Join Our Community</a><a class="btn btn-outline" href="#about">Learn About Us</a></div>
+</div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1100&q=85" alt="Galaxy in deep space">
+</header>
+</div>
+<section class="grey" id="about"><div class="container">
+<div class="section-heading"><small>01 — INTRODUCTION</small><h2>About Astrolites</h2></div>
+<div class="about">
+Astrolites is a student-led community focused on astronomy, astrophysics and the wider field of space science.
+We provide a place where students and space enthusiasts can share knowledge, discuss scientific questions, explore discoveries and learn from one another.
+<br><br>
+Our community encourages curiosity, scientific reasoning, teamwork and an interest in understanding the universe. Whether it is a discussion about black holes or a new discovery from a space telescope, every question matters.
+</div></div></section>
+<section id="activities"><div class="container">
+<div class="section-heading"><small>02 — OUR INTERESTS</small><h2>Areas We Explore</h2><p>Our interests extend across different areas of space science.</p></div>
+<div class="activity-grid">
+<div class="activity"><h3>Astronomy</h3><p>Stars, galaxies, planets, nebulae and celestial observations.</p></div>
+<div class="activity"><h3>Astrophysics</h3><p>Gravity, black holes, relativity, spacetime and cosmic phenomena.</p></div>
+<div class="activity"><h3>Cosmology</h3><p>The origin, evolution and possible future of the universe.</p></div>
+<div class="activity"><h3>Space Exploration</h3><p>Space missions, satellites, rockets and planetary exploration.</p></div>
+<div class="activity"><h3>Scientific Research</h3><p>Scientific papers, research discussions and evidence-based learning.</p></div>
+<div class="activity"><h3>Astrophotography</h3><p>Capturing and sharing the beauty of the night sky.</p></div>
+</div></div></section>
+<section class="grey" id="events"><div class="container">
+<div class="section-heading"><small>03 — ACTIVITIES & MEETINGS</small><h2>Events & Discussions</h2><p>Stay connected with our community activities.</p></div>
+<div class="event"><div class="event-time">DAILY</div><div><h3>Community Discussions</h3><p>Every night, 9:00 PM – 10:00 PM IST</p></div></div>
+<div class="event"><div class="event-time">UPCOMING</div><div><h3>Special Astronomy Sessions</h3><p>Details and dates will be announced through our community.</p></div></div>
+<div class="event"><div class="event-time">UPCOMING</div><div><h3>Research & Learning Activities</h3><p>Collaborative learning and scientific discussions.</p></div></div>
+</div></section>
+<section id="team"><div class="container">
+<div class="section-heading"><small>04 — THE PEOPLE</small><h2>Our Team</h2><p>The members who make Astrolites a community.</p></div>
+<div class="team-grid">
+<div class="person"><h3>Dev Upadhyaya</h3><p>Founder & Team Lead</p></div>
+<div class="person"><h3>Erai Arasi</h3><p>Member</p></div>
+<div class="person"><h3>Ratchesh</h3><p>Member</p></div>
+<div class="person"><h3>Nikhil Sharma</h3><p>Member</p></div>
+<div class="person"><h3>Jaidev Wadhwani</h3><p>Member</p></div>
+<div class="person"><h3>Maneesha</h3><p>Member</p></div>
+<div class="person"><h3>Mohammed Eshaq Patni</h3><p>Member</p></div>
+<div class="person"><h3>Divyanshi</h3><p>Member</p></div>
+<div class="person"><h3>Priyanshu Gupta</h3><p>Member</p></div>
+<div class="person"><h3>Raef Khan</h3><p>Member</p></div>
+<div class="person"><h3>Manav Khanna</h3><p>Member</p></div>
+<div class="person"><h3>Sri Chetan Garlapati</h3><p>Member</p></div>
+<div class="person"><h3>Krishna S Kamath</h3><p>Member</p></div>
+<div class="person"><h3>Ismail Anshad</h3><p>Member</p></div>
+</div></div></section>
+<section class="grey"><div class="container"><div class="schedule">
+<div><h2>Let's talk about the universe.</h2><p>Join our regular online community discussions.</p></div>
+<div class="schedule-time">9–10 PM IST</div>
+</div></div></section>
+<section id="join"><div class="container"><div class="form-wrap">
+<div class="section-heading"><small>05 — MEMBERSHIP</small><h2>Become a Member</h2><p>Tell us a little about yourself and your interests.</p></div>
+<form id="registrationForm">
+<input type="hidden" name="access_key" value="37300061-248d-49cc-8d98-440d8229aa33">
+<input type="hidden" name="subject" value="New Astrolites Membership Application">
+<input type="hidden" name="from_name" value="Astrolites Website">
+<div style="display:none"><input type="checkbox" name="botcheck" tabindex="-1"></div>
+<div class="field"><label for="fullName">Full Name *</label><input id="fullName" type="text" name="Full Name" required placeholder="Your full name"></div>
+<div class="field"><label for="phone">Phone Number (Optional)</label><input id="phone" type="tel" name="Phone Number" placeholder="Country code + phone number"></div>
+<div class="field"><label for="country">Country *</label>
+<select id="country" name="Country" required>
+<option value="">Select your country</option>
+<option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option>
+<option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option>
+<option>Cabo Verde</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo (Republic of the)</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czechia</option>
+<option>Democratic Republic of the Congo</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option>
+<option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option>
+<option>Fiji</option><option>Finland</option><option>France</option>
+<option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option>
+<option>Haiti</option><option>Honduras</option><option>Hungary</option>
+<option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Ivory Coast</option>
+<option>Jamaica</option><option>Japan</option><option>Jordan</option>
+<option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option>
+<option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option>
+<option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option>
+<option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option>
+<option>Oman</option>
+<option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option>
+<option>Qatar</option>
+<option>Romania</option><option>Russia</option><option>Rwanda</option>
+<option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent and the Grenadines</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option>
+<option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Timor-Leste</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option>
+<option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option>
+<option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option>
+<option>Yemen</option>
+<option>Zambia</option><option>Zimbabwe</option>
+<option>Other / Prefer to specify</option>
+</select></div>
+<div class="field"><label for="education">Class / College / Qualification *</label><input id="education" type="text" name="Education" required placeholder="Example: Class 10, BSc Physics"></div>
+<div class="field"><label for="interest">Field of Interest *</label><select id="interest" name="Field of Interest" required>
+<option value="">Choose your interest</option><option>Astronomy</option><option>Astrophysics</option><option>Cosmology</option><option>Theoretical Physics</option><option>Space Exploration</option><option>Astrophotography</option><option>Research</option><option>Other</option>
+</select></div>
+<div class="field"><label for="instagram">Instagram Username (Optional)</label><input id="instagram" type="text" name="Instagram" placeholder="@yourusername"></div>
+<div class="field"><label for="reason">Why do you want to join Astrolites? *</label><textarea id="reason" name="Why do you want to join?" required placeholder="Tell us what interests you about Astrolites and what you hope to learn or contribute."></textarea></div>
+<p class="note">By submitting, you agree to share these details for membership communication. Please provide only information you are comfortable sharing. Applicants under 18 should obtain parent or guardian permission.</p>
+<button class="submit" type="submit" id="submitBtn">SUBMIT APPLICATION</button>
+<p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+<div class="success-panel" id="successPanel" aria-live="polite">
+<p><strong>Your registration has been sent to Team Astrolites!</strong></p>
+<p>Thank you for applying. Join our Instagram group using the link below to connect with the community.</p>
+<a class="instagram-link" href="https://ig.me/j/8Ki_aJu2nQ1YbvdI/" target="_blank" rel="noopener">JOIN ASTROLITES ON INSTAGRAM</a>
+</div>
+</form>
+</div></div></section>
+</main>
+<footer><div class="container">
+<div class="footer-inner">
+<div><h2>ASTROLITES</h2><p>Exploring the universe through curiosity and science.</p></div>
+<div><p><strong>Contact</strong></p><a href="mailto:team.astrolites@gmail.com">team.astrolites@gmail.com</a></div>
+<div><p><strong>Community</strong></p><a href="https://ig.me/j/8Ki_aJu2nQ1YbvdI/" target="_blank" rel="noopener">Join our Instagram Group</a></div>
+</div>
+<div class="copyright">© 2026 ASTROLITES. All rights reserved.</div>
+</div></footer>
+<script>
+const form = document.getElementById("registrationForm");
+const button = document.getElementById("submitBtn");
+const message = document.getElementById("formMessage");
+const successPanel = document.getElementById("successPanel");
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  if (!form.reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = "SENDING...";
+  message.style.display = "none";
+  successPanel.style.display = "none";
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: new FormData(form)
+    });
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      message.textContent = "Application submitted successfully.";
+      message.style.color = "green";
+      message.style.display = "block";
+      successPanel.style.display = "block";
+      form.reset();
+      successPanel.scrollIntoView({behavior:"smooth", block:"center"});
+    } else {
+      throw new Error(result.message || "Submission failed");
+    }
+  } catch (error) {
+    message.textContent = "Unable to submit right now. Please try again later.";
+    message.style.color = "red";
+    message.style.display = "block";
+  } finally {
+    button.disabled = false;
+    button.textContent = "SUBMIT APPLICATION";
+  }
+});
+</script>
+</body>
+</html>
