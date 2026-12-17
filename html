@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASTROLITES — Astronomy Society</title>
+<meta name="description" content="Astrolites is a student-led astronomy and space science community.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:#202d3d;background:#fff;
+  line-height:1.7;
+}
+:root{
+  --navy:#172b45;
+  --blue:#426b91;
+  --light:#f3f5f6;
+  --muted:#697786;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+
+/* Navigation */
+nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #e8ebee;
+  background:#fff;position:sticky;top:0;z-index:10;
+  padding:0 5%;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px;color:var(--navy)}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:28px;font-size:13px;color:#465568}
+.navlinks a:hover{color:var(--blue)}
+.menu{display:none}
+
+/* Hero */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:55px;align-items:center;
+  padding:85px 0 95px;
+}
+.eyebrow{
+  font-size:11px;letter-spacing:2px;
+  color:var(--blue);font-weight:bold;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(43px,6vw,70px);
+  line-height:1.08;letter-spacing:-2px;
+  color:var(--navy);margin:22px 0;
+}
+.hero p{font-size:16px;color:var(--muted);max-width:480px}
+.hero-img{
+  width:100%;height:410px;object-fit:cover;
+  border-radius:3px;
+}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{
+  padding:12px 22px;display:inline-block;
+  font-size:13px;font-weight:bold;
+  border:1px solid var(--navy);
+}
+.btn-dark{background:var(--navy);color:white}
+.btn-outline{color:var(--navy)}
+.btn:hover{opacity:.8}
+
+/* Sections */
+section{padding:80px 0}
+.grey{background:var(--light)}
+.section-heading{margin-bottom:35px}
+.section-heading small{color:var(--blue);font-weight:bold;letter-spacing:2px}
+.section-heading h2{
+  color:var(--navy);font-size:34px;
+  letter-spacing:-1px;margin-top:8px;
+}
+.section-heading p{color:var(--muted);font-size:14px;margin-top:8px}
+.about{
+  max-width:760px;font-size:16px;
+  color:#586777;line-height:2;
+}
+
+/* Activities */
+.activity-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+}
+.activity{border-top:2px solid #b7c9d9;padding-top:20px}
+.activity h3{font-size:19px;color:var(--navy);margin-bottom:10px}
+.activity p{font-size:14px;color:var(--muted)}
+
+/* Events */
+.event{
+  display:grid;grid-template-columns:150px 1fr;
+  padding:23px 0;border-bottom:1px solid #dce1e5;
+}
+.event-time{font-size:13px;color:var(--blue);font-weight:bold}
+.event h3{font-size:18px;color:var(--navy)}
+.event p{font-size:13px;color:var(--muted)}
+
+/* Team */
+.team-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0 30px;
+}
+.person{
+  padding:22px 0;border-bottom:1px solid #e1e6ea;
+}
+.person h3{font-size:15px;color:var(--navy)}
+.person p{font-size:12px;color:var(--muted)}
+
+/* Schedule */
+.schedule{
+  background:var(--navy);color:white;
+  padding:38px;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:20px;
+}
+.schedule h2{font-size:25px}
+.schedule p{color:#d1dce8;font-size:14px}
+.schedule-time{font-size:25px;font-weight:bold;white-space:nowrap}
+
+/* Form */
+.form-wrap{max-width:680px}
+form{margin-top:30px}
+.field{margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select{
+  width:100%;padding:13px;
+  border:1px solid #d6dce2;
+  background:white;font-size:14px;
+  font-family:inherit;outline:none;
+}
+input:focus,select:focus{border-color:var(--blue)}
+.submit{
+  border:0;background:var(--navy);
+  color:white;padding:15px 25px;
+  cursor:pointer;font-weight:bold;
+  width:100%;font-size:14px;
+}
+.note{font-size:11px;color:var(--muted);margin:15px 0;line-height:1.7}
+
+/* Footer */
+footer{background:#172b45;color:#d3dce5;padding:45px 0}
+.footer-inner{
+  display:flex;justify-content:space-between;
+  gap:30px;flex-wrap:wrap;
+}
+footer h2{color:white;font-size:22px;letter-spacing:2px}
+footer p,footer a{font-size:13px;color:#c1cedb}
+footer a:hover{color:white}
+.copyright{
+  border-top:1px solid #40516a;
+  margin-top:35px;padding-top:20px;
+  font-size:11px;color:#aebdcd;
+}
+
+@media(max-width:750px){
+  nav{height:auto;min-height:70px;padding:15px 5%;align-items:flex-start;flex-direction:column}
+  .navlinks{gap:15px;flex-wrap:wrap;margin-top:10px}
+  .navlinks a{font-size:12px}
+  .hero{grid-template-columns:1fr;padding:55px 0}
+  .hero-img{height:280px}
+  .activity-grid{grid-template-columns:1fr;gap:28px}
+  .team-grid{grid-template-columns:repeat(2,1fr);gap:0 20px}
+  .schedule{flex-direction:column;align-items:flex-start;padding:28px}
+  .event{grid-template-columns:100px 1fr}
+  section{padding:60px 0}
+  .section-heading h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">ASTRO<span>LITES</span></a>
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#activities">Activities</a>
+    <a href="#events">Events</a>
+    <a href="#team">Our Team</a>
+    <a href="#join">Join Us</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<div class="container" id="home">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Student Astronomy & Space Science Society</div>
+      <h1>Curiosity has no boundaries.</h1>
+      <p>
+        Astrolites brings together curious minds interested in
+        astronomy, astrophysics and space exploration.
+        We learn, discuss and explore the universe together.
+      </p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#join">Join Our Community</a>
+        <a class="btn btn-outline" href="#about">Learn About Us</a>
+      </div>
+    </div>
+
+    <img class="hero-img"
+      src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1100&q=85"
+      alt="A view of a distant galaxy">
+  </header>
+</div>
+
+<!-- ABOUT -->
+<section class="grey" id="about">
+  <div class="container">
+    <div class="section-heading">
+      <small>01 — INTRODUCTION</small>
+      <h2>About Astrolites</h2>
+    </div>
+
+    <div class="about">
+      Astrolites is a student-led community focused on astronomy,
+      astrophysics and the wider field of space science.
+
+      We provide a place where students and space enthusiasts
+      can share knowledge, discuss scientific questions,
+      explore discoveries and learn from one another.
+
+      <br><br>
+
+      Our community encourages curiosity, scientific reasoning,
+      teamwork and an interest in understanding the universe.
+      Whether it is a discussion about black holes or a new
+      discovery from a space telescope, every question matters.
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="container">
+    <div class="section-heading">
+      <small>02 — OUR INTERESTS</small>
+      <h2>Areas We Explore</h2>
+      <p>Our interests extend across different areas of space science.</p>
+    </div>
+
+    <div class="activity-grid">
+      <div class="activity">
+        <h3>Astronomy</h3>
+        <p>Stars, galaxies, planets, nebulae and celestial observations.</p>
+      </div>
+      <div class="activity">
+        <h3>Astrophysics</h3>
+        <p>Gravity, black holes, relativity, spacetime and cosmic phenomena.</p>
+      </div>
+      <div class="activity">
+        <h3>Cosmology</h3>
+        <p>The origin, evolution and possible future of the universe.</p>
+      </div>
+      <div class="activity">
+        <h3>Space Exploration</h3>
+        <p>Space missions, satellites, rockets and planetary exploration.</p>
+      </div>
+      <div class="activity">
+        <h3>Scientific Research</h3>
+        <p>Scientific papers, research discussions and evidence-based learning.</p>
+      </div>
+      <div class="activity">
+        <h3>Astrophotography</h3>
+        <p>Capturing and sharing the beauty of the night sky.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="grey" id="events">
+  <div class="container">
+    <div class="section-heading">
+      <small>03 — ACTIVITIES & MEETINGS</small>
+      <h2>Events & Discussions</h2>
+      <p>Stay connected with our community activities.</p>
+    </div>
+
+    <div class="event">
+      <div class="event-time">DAILY</div>
+      <div>
+        <h3>Community Discussions</h3>
+        <p>Every night, 9:00 PM – 10:00 PM IST</p>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-time">UPCOMING</div>
+      <div>
+        <h3>Special Astronomy Sessions</h3>
+        <p>Details and dates will be announced through our community.</p>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-time">UPCOMING</div>
+      <div>
+        <h3>Research & Learning Activities</h3>
+        <p>Collaborative learning and scientific discussions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="section-heading">
+      <small>04 — THE PEOPLE</small>
+      <h2>Our Team</h2>
+      <p>The members who make Astrolites a community.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="person">
+        <h3>Dev Upadhyaya</h3>
+        <p>Founder & Team Lead</p>
+      </div>
+      <div class="person">
+        <h3>Erai Arasi</h3>
+        <p>Member</p>
+      </div>
+      <div class="person">
+        <h3>Ratchesh</h3>
+        <p>Member</p>
+      </div>
+      <div class="person">
+        <h3>Nikhil Sharma</h3>
+        <p>Member</p>
+      </div>
+      <div class="person">
+        <h3>Jaidev Wadhwani</h3>
+        <p>Member</p>
+      </div>
+      <div class="person">
+        <h3>Maneesha</h3>
+        <p>Member</p>
+      </div>
+      <div class="person">
+        <h3>Mohammed Eshaq Patni</h3>
+        <p>Member</p>
+      </div>
+      <div class="person">
+        <h3>Divyanshi</h3>
+        <p>Member</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="grey">
+  <div class="container">
+    <div class="schedule">
+      <div>
+        <h2>Let's talk about the universe.</h2>
+        <p>Join our regular online community discussions.</p>
+      </div>
+      <div class="schedule-time">9–10 PM IST</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="join">
+  <div class="container">
+    <div class="form-wrap">
+      <div class="section-heading">
+        <small>05 — MEMBERSHIP</small>
+        <h2>Become a Member</h2>
+        <p>Tell us a little about yourself and your interests.</p>
+      </div>
+
+      <form action="https://formsubmit.co/team.astrolites@gmail.com"
+            method="POST">
+
+        <input type="hidden" name="_subject"
+          value="New Astrolites Membership Application">
+
+        <input type="hidden" name="_captcha" value="true">
+
+        <div class="field">
+          <label>Full Name *</label>
+          <input type="text" name="Full Name" required
+            placeholder="Your full name">
+        </div>
+
+        <div class="field">
+          <label>Phone Number (Optional)</label>
+          <input type="tel" name="Phone Number"
+            placeholder="Country code + phone number">
+        </div>
+
+        <div class="field">
+          <label>Country *</label>
+          <input type="text" name="Country" required
+            placeholder="Your country">
+        </div>
+
+        <div class="field">
+          <label>Class / College / Qualification *</label>
+          <input type="text" name="Education" required
+            placeholder="Example: Class 10, BSc Physics">
+        </div>
+
+        <div class="field">
+          <label>Field of Interest *</label>
+          <select name="Field of Interest" required>
+            <option value="">Choose your interest</option>
+            <option>Astronomy</option>
+            <option>Astrophysics</option>
+            <option>Cosmology</option>
+            <option>Theoretical Physics</option>
+            <option>Space Exploration</option>
+            <option>Astrophotography</option>
+            <option>Research</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Instagram Username (Optional)</label>
+          <input type="text" name="Instagram"
+            placeholder="@yourusername">
+        </div>
+
+        <p class="note">
+          By submitting, you agree to share these details for
+          membership communication. Please provide only information
+          you are comfortable sharing. Applicants under 18 should
+          obtain parent or guardian permission.
+        </p>
+
+        <button class="submit" type="submit">
+          SUBMIT APPLICATION
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <h2>ASTROLITES</h2>
+        <p>Exploring the universe through curiosity and science.</p>
+      </div>
+
+      <div>
+        <p><strong>Contact</strong></p>
+        <a href="mailto:team.astrolites@gmail.com">
+          team.astrolites@gmail.com
+        </a>
+      </div>
+
+      <div>
+        <p><strong>Community</strong></p>
+        <a href="https://ig.me/j/8Ki_aJu2nQ1YbvdI/"
+           target="_blank" rel="noopener">
+          Join our Instagram Group
+        </a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © 2026 ASTROLITES. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
